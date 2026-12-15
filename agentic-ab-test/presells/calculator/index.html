@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead Response Cost Calculator — How Much Are Slow Responses Costing You?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 50%, #7c3aed 100%); }
+        .result-card { background: linear-gradient(135deg, rgba(124,58,237,0.1) 0%, rgba(245,158,11,0.05) 100%); }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <!-- Header -->
+    <header class="gradient-bg text-white py-8">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-2">Lead Response Cost Calculator</h1>
+            <p class="text-gray-300">Discover how much slow response times are costing your business</p>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 py-12">
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Calculator Form -->
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <h2 class="text-2xl font-bold mb-6 text-gray-900">Enter Your Numbers</h2>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Leads per month</label>
+                        <input type="number" id="leads" value="50" class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-600">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Average deal value ($)</label>
+                        <input type="number" id="dealValue" value="1000" class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-600">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Current response time (minutes)</label>
+                        <input type="number" id="responseTime" value="60" class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-600">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Current conversion rate (%)</label>
+                        <input type="number" id="conversionRate" value="10" class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-600">
+                    </div>
+                    
+                    <button onclick="calculate()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-4 rounded-xl transition">
+                        Calculate My Losses →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div class="space-y-6">
+                <div id="results" class="hidden result-card rounded-2xl p-8 border border-brand-200">
+                    <h3 class="text-xl font-bold mb-4 text-gray-900">Your Results</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center p-4 bg-red-50 rounded-xl">
+                            <span class="text-red-700 font-medium">Leads lost to slow response</span>
+                            <span id="lostLeads" class="text-2xl font-bold text-red-600">0</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center p-4 bg-red-50 rounded-xl">
+                            <span class="text-red-700 font-medium">Monthly revenue lost</span>
+                            <span id="lostRevenue" class="text-2xl font-bold text-red-600">$0</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center p-4 bg-green-50 rounded-xl">
+                            <span class="text-green-700 font-medium">Potential with 60s response</span>
+                            <span id="potentialGain" class="text-2xl font-bold text-green-600">$0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 p-4 bg-brand-50 rounded-xl">
+                        <p class="text-brand-800 font-semibold">📊 Stat: 78% of customers buy from the first business to respond</p>
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 text-center">
+                    <h3 class="text-xl font-bold mb-3">Want to fix this?</h3>
+                    <p class="text-gray-600 mb-6">The AI Lead Response System calls new leads in under 60 seconds—automatically.</p>
+                    <a href="https://matildacole.com/recommends/agentic-ai-funnel" target="_blank" rel="noopener" class="inline-block bg-accent-500 hover:bg-accent-600 text-white font-bold py-4 px-8 rounded-xl transition">
+                        See How It Works →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function calculate() {
+            const leads = parseInt(document.getElementById('leads').value) || 0;
+            const dealValue = parseInt(document.getElementById('dealValue').value) || 0;
+            const responseTime = parseInt(document.getElementById('responseTime').value) || 0;
+            const conversionRate = parseInt(document.getElementById('conversionRate').value) || 0;
+            
+            // Logic: Every 5 min delay = 10% drop in conversion
+            const delayFactor = Math.min(responseTime / 5, 10);
+            const lostConversion = delayFactor * 10;
+            const actualConversion = Math.max(conversionRate - lostConversion, 0);
+            
+            const lostLeads = Math.round(leads * (lostConversion / 100));
+            const lostRevenue = lostLeads * dealValue;
+            const potentialGain = Math.round(leads * 0.25 * dealValue); // 25% with fast response
+            
+            document.getElementById('lostLeads').textContent = lostLeads;
+            document.getElementById('lostRevenue').textContent = '$' + lostRevenue.toLocaleString();
+            document.getElementById('potentialGain').textContent = '$' + potentialGain.toLocaleString();
+            document.getElementById('results').classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>

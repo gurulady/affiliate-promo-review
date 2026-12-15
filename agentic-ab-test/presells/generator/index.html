@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Follow-Up Message Generator — Create Converting Messages in Seconds</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 50%, #7c3aed 100%); }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <header class="gradient-bg text-white py-8">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-2">AI Follow-Up Message Generator</h1>
+            <p class="text-gray-300">Create converting SMS and email follow-ups for any business type</p>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 py-12">
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Generator Form -->
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <h2 class="text-2xl font-bold mb-6 text-gray-900">Generate Your Messages</h2>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Business Type</label>
+                        <select id="businessType" class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-600">
+                            <option value="dentist">Dental Practice</option>
+                            <option value="gym">Fitness/Gym</option>
+                            <option value="roofing">Roofing Company</option>
+                            <option value="chiropractor">Chiropractor</option>
+                            <option value="beauty">Beauty Salon</option>
+                            <option value="realestate">Real Estate</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Lead Source</label>
+                        <select id="leadSource" class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-600">
+                            <option value="website">Website Form</option>
+                            <option value="facebook">Facebook Ad</option>
+                            <option value="referral">Referral</option>
+                            <option value="google">Google Search</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Message Type</label>
+                        <select id="messageType" class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-600">
+                            <option value="sms">SMS/Text Message</option>
+                            <option value="email">Email</option>
+                        </select>
+                    </div>
+                    
+                    <button onclick="generate()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-4 rounded-xl transition">
+                        Generate Messages →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div class="space-y-6">
+                <div id="results" class="hidden bg-white rounded-2xl shadow-lg p-8">
+                    <h3 class="text-xl font-bold mb-4 text-gray-900">Your Generated Message</h3>
+                    <div class="bg-gray-100 rounded-xl p-4 mb-4">
+                        <p id="generatedMessage" class="text-gray-800 whitespace-pre-wrap"></p>
+                    </div>
+                    <button onclick="copyMessage()" class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-3 rounded-xl transition">
+                        Copy to Clipboard
+                    </button>
+                </div>
+
+                <div class="bg-brand-50 rounded-2xl p-8 border border-brand-200">
+                    <h3 class="text-lg font-bold mb-3 text-brand-800">💡 Pro Tip</h3>
+                    <p class="text-brand-700">The best follow-up messages are sent within 60 seconds of lead capture. Speed beats perfection every time.</p>
+                </div>
+
+                <!-- CTA -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 text-center">
+                    <h3 class="text-xl font-bold mb-3">Want this automated?</h3>
+                    <p class="text-gray-600 mb-6">The AI Lead Response System generates AND sends follow-ups automatically.</p>
+                    <a href="https://matildacole.com/recommends/agentic-ai-funnel" target="_blank" rel="noopener" class="inline-block bg-accent-500 hover:bg-accent-600 text-white font-bold py-4 px-8 rounded-xl transition">
+                        See The Full System →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const templates = {
+            dentist: {
+                sms: "Hi [Name]! Thanks for reaching out about dental care. I'd love to help you achieve your healthiest smile. Can we schedule a quick 10-min call to discuss your needs? - Dr. [Name]",
+                email: "Subject: Your Dental Health Journey Starts Here\n\nHi [Name],\n\nThank you for contacting us about dental care!\n\nI'd love to help you achieve the healthy, confident smile you deserve.\n\nCan we schedule a complimentary 10-minute consultation to discuss:\n• Your dental health goals\n• Any concerns you have\n• The best treatment options for you\n\nSimply reply to this email or call us at [Phone].\n\nLooking forward to meeting you!\n\nDr. [Name]"
+            },
+            gym: {
+                sms: "Hey [Name]! 💪 Ready to crush your fitness goals? Let's chat about how we can help you get results. When's a good time for a quick call?",
+                email: "Subject: Let's Hit Your Fitness Goals Together\n\nHi [Name],\n\nThanks for your interest in transforming your fitness!\n\nWhether you want to lose weight, build muscle, or just feel better—we've got you covered.\n\nLet's schedule a free fitness assessment where we'll:\n• Discuss your goals\n• Create a personalized plan\n• Show you around the facility\n\nReply to book your session!\n\nTo your success,\n[Name]"
+            },
+            roofing: {
+                sms: "Hi [Name], thanks for reaching out about your roof. I know roof issues are stressful—let's get you a free inspection scheduled ASAP. When works for you?",
+                email: "Subject: Free Roof Inspection — Let's Protect Your Home\n\nHi [Name],\n\nThank you for contacting us about your roofing needs.\n\nI know dealing with roof issues can be stressful, which is why we offer:\n✓ Free, no-obligation inspections\n✓ Same-day quotes\n✓ Financing options available\n\nLet's schedule your free inspection. Simply reply or call [Phone].\n\nWe'll make sure your home is protected.\n\nBest,\n[Name]"
+            },
+            chiropractor: {
+                sms: "Hi [Name]! Thanks for reaching out about pain relief. I'd love to help you feel better naturally. Can we chat for a few minutes about what's going on?",
+                email: "Subject: Natural Pain Relief — Let's Get You Feeling Better\n\nHi [Name],\n\nThank you for contacting us about chiropractic care.\n\nChronic pain doesn't have to be your normal. We've helped hundreds of patients find natural, lasting relief.\n\nLet's schedule a complimentary consultation to:\n• Discuss your pain points\n• Perform a brief assessment\n• Create a personalized care plan\n\nReply to book your appointment!\n\nTo your health,\nDr. [Name]"
+            },
+            beauty: {
+                sms: "Hi [Name]! ✨ Excited to help you look and feel amazing! Let's chat about what you're looking for. When's good for a quick call?",
+                email: "Subject: Your Beauty Transformation Awaits\n\nHi [Name],\n\nThank you for your interest in our beauty services!\n\nWhether it's a fresh look for a special occasion or your regular self-care routine, we're here to make you feel beautiful.\n\nLet's schedule a complimentary consultation to discuss:\n• Your beauty goals\n• The perfect services for you\n• Our current promotions\n\nSimply reply to book!\n\nCan't wait to meet you,\n[Name]"
+            },
+            realestate: {
+                sms: "Hi [Name]! Thanks for reaching out about real estate. Excited to help you with your property goals! When's a good time for a quick chat?",
+                email: "Subject: Let's Make Your Real Estate Goals Reality\n\nHi [Name],\n\nThank you for contacting us about your real estate needs!\n\nWhether you're buying your first home, selling, or investing—I'm here to guide you every step of the way.\n\nLet's schedule a free consultation to discuss:\n• Your property goals\n• Market conditions\n• The best strategy for you\n\nReply to book your session!\n\nTo your success,\n[Name]"
+            }
+        };
+
+        function generate() {
+            const business = document.getElementById('businessType').value;
+            const type = document.getElementById('messageType').value;
+            const message = templates[business][type];
+            
+            document.getElementById('generatedMessage').textContent = message;
+            document.getElementById('results').classList.remove('hidden');
+        }
+
+        function copyMessage() {
+            const text = document.getElementById('generatedMessage').textContent;
+            navigator.clipboard.writeText(text);
+            alert('Message copied to clipboard!');
+        }
+    </script>
+
+</body>
+</html>

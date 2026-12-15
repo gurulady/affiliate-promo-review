@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stop Losing Local Business Leads to Slow Response Times</title>
+    <meta name="description" content="The AI-powered local marketing system that responds to leads in under 60 seconds—while your competitors take hours or days.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: { 50:'#f5f3ff',100:'#ede9fe',200:'#ddd6fe',300:'#c4b5fd',400:'#a78bfa',500:'#8b5cf6',600:'#7c3aed',700:'#6d28d9',800:'#5b21b6',900:'#4c1d95' },
+                        accent: { 500:'#f59e0b',600:'#d97706' }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 2s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text { background: linear-gradient(135deg, #7c3aed 0%, #f59e0b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .gradient-bg { background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 50%, #7c3aed 100%); }
+        .card-gradient { background: linear-gradient(135deg, rgba(124,58,237,0.1) 0%, rgba(245,158,11,0.05) 100%); }
+        .shimmer-btn { background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 50%, #f59e0b 100%); background-size: 200% 100%; }
+        .glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .particle { position: absolute; width: 4px; height: 4px; background: rgba(245,158,11,0.6); border-radius: 50%; animation: float 8s ease-in-out infinite; }
+        @keyframes float { 0%,100% { transform: translateY(0) translateX(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-100vh) translateX(50px); opacity: 0; } }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased overflow-x-hidden">
+
+    <!-- Particles -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+        <div class="particle" style="left: 50%; animation-delay: 1s;"></div>
+        <div class="particle" style="left: 70%; animation-delay: 3s;"></div>
+        <div class="particle" style="left: 80%; animation-delay: 5s;"></div>
+        <div class="particle" style="left: 90%; animation-delay: 2.5s;"></div>
+    </div>
+
+    <!-- FTC Banner -->
+    <div class="bg-yellow-50 border-b border-yellow-200 text-yellow-800 text-xs text-center py-2 px-4 relative z-10">
+        <strong>Affiliate Disclosure:</strong> This page contains affiliate links. I may earn a commission at no extra cost to you.
+    </div>
+
+    <!-- Hero Section -->
+    <header class="gradient-bg text-white relative overflow-hidden min-h-screen flex items-center">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%239C92AC" fill-opacity="0.05"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+        
+        <div class="relative z-10 max-w-6xl mx-auto px-6 py-20 text-center">
+            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-8">
+                <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                <span class="text-sm font-medium">AI Response System for Local Businesses</span>
+            </div>
+
+            <h1 class="text-5xl md:text-7xl font-black leading-tight mb-6">
+                Stop Losing Local Business<br>
+                <span class="gradient-text">Leads to Slow Response</span>
+            </h1>
+
+            <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto mb-8">
+                The AI-powered local marketing system that responds to leads in <strong class="text-white">under 60 seconds</strong>—while your competitors take hours or days.
+            </p>
+
+            <!-- Pain Points -->
+            <div class="glass rounded-2xl p-6 max-w-4xl mx-auto mb-10 text-left">
+                <p class="text-red-400 font-semibold mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+                    The Problem Every Local Business Faces
+                </p>
+                <div class="grid md:grid-cols-2 gap-4 text-gray-300">
+                    <div class="flex items-start gap-3">
+                        <span class="text-red-400 mt-1">✗</span>
+                        <span>78% of customers buy from the <strong>first business to respond</strong></span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-red-400 mt-1">✗</span>
+                        <span>Average response time is <strong>42 minutes</strong>—leads go cold</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-red-400 mt-1">✗</span>
+                        <span>You're too busy to follow up with every lead manually</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-red-400 mt-1">✗</span>
+                        <span>Leads fall through cracks, costing you thousands monthly</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solution -->
+            <div class="bg-gradient-to-r from-brand-600/20 to-accent-500/20 border border-brand-500/30 rounded-2xl p-6 max-w-4xl mx-auto mb-10">
+                <p class="text-green-400 font-semibold mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                    The AI-Powered Solution
+                </p>
+                <div class="grid md:grid-cols-2 gap-4 text-white">
+                    <div class="flex items-start gap-3">
+                        <span class="text-green-400 mt-1 text-xl">✓</span>
+                        <span><strong>AI calls new leads within 60 seconds</strong> of form submission</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-green-400 mt-1 text-xl">✓</span>
+                        <span><strong>Automated email & SMS follow-up</strong> keeps leads warm</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-green-400 mt-1 text-xl">✓</span>
+                        <span><strong>Builds complete funnels</strong> from any business URL</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-green-400 mt-1 text-xl">✓</span>
+                        <span><strong>Works 24/7</strong>—never misses a lead</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="https://matildacole.com/recommends/agentic-ai-funnel" target="_blank" rel="noopener" class="shimmer-btn animate-shimmer text-white font-bold py-5 px-10 rounded-full text-lg shadow-2xl hover:shadow-accent-500/50 transition transform hover:scale-105">
+                    Get The AI Lead Response System →
+                </a>
+                <p class="text-gray-400 text-sm">$247 Bundle • 14-Day Guarantee • Instant Access</p>
+            </div>
+
+            <!-- Social Proof -->
+            <div class="mt-12 flex flex-wrap justify-center gap-8 text-gray-400 text-sm">
+                <div class="flex items-center gap-2">
+                    <div class="flex text-yellow-400">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <span>4.9/5 Rating</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                    <span>2,000+ Agencies Using It</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                    <span>14-Day Money-Back Guarantee</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Bar -->
+    <section class="bg-white border-b border-gray-200 py-8 relative z-10">
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div>
+                <p class="text-3xl font-black text-brand-600">60s</p>
+                <p class="text-sm text-gray-500">AI Response Time</p>
+            </div>
+            <div>
+                <p class="text-3xl font-black text-brand-600">78%</p>
+                <p class="text-sm text-gray-500">Buy From First Responder</p>
+            </div>
+            <div>
+                <p class="text-3xl font-black text-brand-600">24/7</p>
+                <p class="text-sm text-gray-500">Automated Follow-Up</p>
+            </div>
+            <div>
+                <p class="text-3xl font-black text-brand-600">$247</p>
+                <p class="text-sm text-gray-500">Complete System</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black mb-4">How The AI Lead Response System Works</h2>
+                <p class="text-xl text-gray-600">From stranger to booked appointment—automatically</p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="bg-white rounded-2xl p-8 shadow-lg border-t-4 border-brand-500 relative">
+                    <div class="absolute -top-6 left-8 w-12 h-12 bg-brand-600 text-white rounded-full flex items-center justify-center text-xl font-bold">1</div>
+                    <h3 class="font-bold text-xl mb-3 mt-4">Paste URL</h3>
+                    <p class="text-gray-600">Enter any local business website URL. The AI scans and understands their services.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 shadow-lg border-t-4 border-brand-500 relative">
+                    <div class="absolute -top-6 left-8 w-12 h-12 bg-brand-600 text-white rounded-full flex items-center justify-center text-xl font-bold">2</div>
+                    <h3 class="font-bold text-xl mb-3 mt-4">AI Builds Funnel</h3>
+                    <p class="text-gray-600">Creates a complete lead capture funnel with business-specific copy in minutes.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 shadow-lg border-t-4 border-brand-500 relative">
+                    <div class="absolute -top-6 left-8 w-12 h-12 bg-brand-600 text-white rounded-full flex items-center justify-center text-xl font-bold">3</div>
+                    <h3 class="font-bold text-xl mb-3 mt-4">AI Calls Leads</h3>
+                    <p class="text-gray-600">When someone submits a form, the AI voice system calls them within 60 seconds.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 shadow-lg border-t-4 border-brand-500 relative">
+                    <div class="absolute -top-6 left-8 w-12 h-12 bg-brand-600 text-white rounded-full flex items-center justify-center text-xl font-bold">4</div>
+                    <h3 class="font-bold text-xl mb-3 mt-4">Follows Up</h3>
+                    <p class="text-gray-600">Automated email and SMS sequences nurture leads until they book.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Grid -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black mb-4">Everything You Need to Capture & Convert Leads</h2>
+                <p class="text-xl text-gray-600">One complete system—no more piecing together tools</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="card-gradient rounded-2xl p-6 border border-brand-200">
+                    <div class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">AI Funnel Builder</h3>
+                    <p class="text-gray-600 text-sm">Builds complete conversion funnels from any business URL with AI-written copy.</p>
+                </div>
+                <div class="card-gradient rounded-2xl p-6 border border-brand-200">
+                    <div class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">AI Voice Calling</h3>
+                    <p class="text-gray-600 text-sm">Two-way AI conversations that answer questions and book appointments.</p>
+                </div>
+                <div class="card-gradient rounded-2xl p-6 border border-brand-200">
+                    <div class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">SMS Follow-Up</h3>
+                    <p class="text-gray-600 text-sm">Automated text message sequences that nurture leads to conversion.</p>
+                </div>
+                <div class="card-gradient rounded-2xl p-6 border border-brand-200">
+                    <div class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Email Automation</h3>
+                    <p class="text-gray-600 text-sm">Business-specific email sequences that keep leads engaged.</p>
+                </div>
+                <div class="card-gradient rounded-2xl p-6 border border-brand-200">
+                    <div class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Client Management</h3>
+                    <p class="text-gray-600 text-sm">Organize multiple clients and their leads from one dashboard.</p>
+                </div>
+                <div class="card-gradient rounded-2xl p-6 border border-brand-200">
+                    <div class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">AI Content Writer</h3>
+                    <p class="text-gray-600 text-sm">Creates social posts, emails, and review responses for clients.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 gradient-bg text-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-black mb-6">Ready to Stop Losing Leads?</h2>
+            <p class="text-xl text-gray-300 mb-8">Join 2,000+ agencies using AI to respond faster, follow up automatically, and book more appointments.</p>
+            <a href="https://matildacole.com/recommends/agentic-ai-funnel" target="_blank" rel="noopener" class="shimmer-btn animate-shimmer text-white font-bold py-5 px-12 rounded-full text-xl shadow-2xl hover:shadow-accent-500/50 transition transform hover:scale-105 inline-block">
+                Get The AI Lead Response System →
+            </a>
+            <p class="mt-6 text-gray-400">$247 Complete Bundle • 14-Day Guarantee • Instant Access</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="mb-4"><strong>Affiliate Disclosure:</strong> This page contains affiliate links. I may earn a commission if you purchase through my link.</p>
+            <p class="text-sm">© 2026 Matilda Cole — All Rights Reserved</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "sales-page/index.html", "use": "@vercel/static" },
+    { "src": "presells/calculator/index.html", "use": "@vercel/static" },
+    { "src": "presells/generator/index.html", "use": "@vercel/static" },
+    { "src": "presells/educational/index.html", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/", "dest": "/sales-page/index.html" },
+    { "src": "/calculator", "dest": "/presells/calculator/index.html" },
+    { "src": "/generator", "dest": "/presells/generator/index.html" },
+    { "src": "/guide", "dest": "/presells/educational/index.html" }
+  ]
+}
